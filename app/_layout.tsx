@@ -1,7 +1,8 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter, useSegments } from 'expo-router';
 import { useFonts, DMSans_400Regular, DMSans_500Medium, DMSans_700Bold } from '@expo-google-fonts/dm-sans';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { useAuthSession } from '@/lib/hooks/useAuthSession';
 import '../global.css';
 
 SplashScreen.preventAutoHideAsync();
@@ -12,12 +13,27 @@ export default function RootLayout() {
     DMSans_500Medium,
     DMSans_700Bold,
   });
+  const { user, initializing } = useAuthSession();
+  const segments = useSegments();
+  const router = useRouter();
 
   useEffect(() => {
-    if (fontsLoaded) SplashScreen.hideAsync();
-  }, [fontsLoaded]);
+    if (fontsLoaded && !initializing) SplashScreen.hideAsync();
+  }, [fontsLoaded, initializing]);
 
-  if (!fontsLoaded) return null;
+  useEffect(() => {
+    if (initializing || !fontsLoaded) return;
+
+    const inAuthGroup = segments[0] === '(auth)';
+
+    if (user && inAuthGroup) {
+      router.replace('/(tabs)');
+    } else if (!user && !inAuthGroup) {
+      router.replace('/(auth)/welcome');
+    }
+  }, [user, initializing, fontsLoaded, segments]);
+
+  if (!fontsLoaded || initializing) return null;
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
