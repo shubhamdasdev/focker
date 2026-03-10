@@ -26,6 +26,7 @@ export default function RootLayout() {
       <Stack.Screen name="item/[id]" />
       <Stack.Screen name="list/camera" options={{ presentation: 'fullScreenModal' }} />
       <Stack.Screen name="list/ai-identifying" options={{ presentation: 'fullScreenModal' }} />
+      <Stack.Screen name="list/borrowability-score" />
     </Stack>
   );
 }
