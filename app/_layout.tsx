@@ -26,6 +26,8 @@ export default function RootLayout() {
       <Stack.Screen name="item/[id]" />
       <Stack.Screen name="list/camera" options={{ presentation: 'fullScreenModal' }} />
       <Stack.Screen name="list/ai-identifying" options={{ presentation: 'fullScreenModal' }} />
+      <Stack.Screen name="list/review-edit" />
+      <Stack.Screen name="list/publish-success" options={{ gestureEnabled: false }} />
     </Stack>
   );
 }
