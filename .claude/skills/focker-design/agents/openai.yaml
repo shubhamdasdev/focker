@@ -1,0 +1,4 @@
+interface:
+  display_name: "Focker Design"
+  short_description: "Design Focker mobile screens and mockups"
+  default_prompt: "Use $focker-design to create or update Focker mobile screens in the shared Pencil file."
